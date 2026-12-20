@@ -7,7 +7,7 @@ namespace lr8_ASP.Controllers
     {
         public IActionResult ShowProduct()
         {
-            List<Product> products = // list for products
+            List<Product> products = // list for products to display in view
             [
                 new Product
                 {
