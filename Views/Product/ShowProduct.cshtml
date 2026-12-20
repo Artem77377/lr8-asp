@@ -1,0 +1,54 @@
+﻿
+@model IEnumerable<lr8_ASP.Models.Product>
+
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+</head>
+<body>
+
+    <h2>Products List</h2>
+
+    <ul>
+        @foreach (var product in Model)
+        {
+                <li>
+                @product.Id. @product.Name - @product.Price$
+                    (@product.CreatedDate.ToShortDateString())
+                </li>
+        }
+    </ul>
+
+    <h2>Products Table</h2>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Created Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var product in Model)
+            {
+                    <tr>
+                        <td>@product.Id</td>
+                        <td>@product.Name</td>
+                        <td>@product.Price$</td>
+                        <td>@product.CreatedDate.ToShortDateString()</td>
+                    </tr>
+            }
+        </tbody>
+    </table>
+
+</body>
+</html>
