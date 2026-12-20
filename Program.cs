@@ -11,4 +11,6 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Product}/{action=ShowProduct}");
 
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
 app.Run();
